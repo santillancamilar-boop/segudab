@@ -1227,23 +1227,47 @@ header.nav-open nav{
      
         <div class="product-card"
              data-category="correajes"
-             data-price="0"
-             data-article="ART-CIN-TAC"
-             data-stock="Stock a confirmar según modelo."
-             data-model-options="Cinto interno|Cinto externo"
-             data-model-prices="6900|10900"
-             data-model-images="productos/correajes/interno.png|productos/correajes/externo-todos.webp"
-             data-model-colors="Negro|Negro,Verde,Arena">
+             data-price="6900"
+             data-article="ART-CIN-INT"
+             data-stock="Stock a confirmar según talle."
+             data-size-options="100 cm,120 cm,140 cm">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/correajes/cintos.png');"></div>
+               style="background-image:url('productos/correajes/interno.png'); background-position:center;"></div>
           <div class="product-body">
             <div class="product-tag">Correajes</div>
-            <div class="product-name">Cintos tácticos americanos</div>
+            <div class="product-name">Cinto interno americano</div>
             <div class="product-desc">
-              Elegí interno o externo, ambos regulables. Externo en colores verde, negro y arena e interno, solo negro.
+              Cinto táctico americano interno, regulable. Solo en color negro.
+  <br><br>
+Medidas: 100 cm, 120 cm y 140 cm.
             </div>
             <div class="product-footer">
-              <span class="product-price">Desde $6.900</span>
+              <span class="product-price">$6.900</span>
+              <button class="btn-small" type="button">Ver detalle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card"
+             data-category="correajes"
+             data-price="10900"
+             data-article="ART-CIN-EXT"
+             data-stock="Stock a confirmar según color y talle."
+             data-model-options="Negro|Verde|Arena"
+             data-model-images="productos/correajes/externo-negro.webp|productos/correajes/externo-verde.webp|productos/correajes/externo-arena.webp"
+             data-size-options="100 cm,120 cm,140 cm">
+          <div class="product-image product-image-contain"
+               style="background-image:url('productos/correajes/externo-todos.webp'); background-position:center;"></div>
+          <div class="product-body">
+            <div class="product-tag">Correajes</div>
+            <div class="product-name">Cinto externo americano</div>
+            <div class="product-desc">
+              Cinto táctico americano externo, regulable.
+  <br><br>
+Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$10.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
             </div>
           </div>
@@ -2719,8 +2743,26 @@ if (relatedWrap) {
           setColorsForModel(detailSize.selectedIndex);
         }
 
+        // Foto según el color dentro de cada modelo (data-model-color-images="|Negro=url,Verde=url")
+        const colorImgMaps = (card.dataset.modelColorImages || '').split('|').map(part => {
+          const mapa = {};
+          part.split(',').forEach(par => {
+            const i = par.indexOf('=');
+            if (i > 0) mapa[par.slice(0, i).trim().toLowerCase()] = par.slice(i + 1).trim();
+          });
+          return mapa;
+        });
+        function applyColorImage() {
+          if (!colorSelect) return;
+          const mapa = colorImgMaps[detailSize.selectedIndex];
+          const url = mapa && mapa[(colorSelect.value || '').toLowerCase()];
+          if (url) { currentGallery = [url]; galleryIndex = 0; setDetailImage(url); updateGalleryArrows(); }
+        }
+
         applySelectedModel();
-        detailSize.onchange = () => applySelectedModel();
+        applyColorImage();
+        detailSize.onchange = () => { applySelectedModel(); applyColorImage(); };
+        if (colorSelect && card.dataset.modelColorImages) colorSelect.onchange = applyColorImage;
       }
       else {
         if (sizeLabelEl) sizeLabelEl.textContent = 'Talle';
