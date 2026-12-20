@@ -2548,8 +2548,9 @@ if (relatedWrap) {
 
       if (detailArticle) {
         if (article) {
-          detailArticle.textContent = 'Artículo: ' + article;
-          detailArticle.style.display = 'block';
+          // El código queda solo para uso interno; no se muestra al cliente
+          detailArticle.textContent = '';
+          detailArticle.style.display = 'none';
         } else {
           detailArticle.style.display = 'none';
         }
