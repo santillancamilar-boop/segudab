@@ -431,7 +431,7 @@
     }
 
   
-    .cart-panel {
+    .info-panel {
       background: #fff;
       border-radius: 14px;
       padding: 16px 18px 18px;
@@ -446,91 +446,21 @@
       align-self: flex-start;
     }
 
-    .cart-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .info-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
 
-    .cart-items {
-      max-height: 220px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      border-top: 1px solid #eee;
-      border-bottom: 1px solid #eee;
-      padding: 8px 0;
-      font-size: 13px;
-    }
-
-    .cart-item { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #eee; }
-    .cart-item:last-child { border-bottom: none; }
-
-    .cart-item-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .cart-item-name { font-weight: 600; }
-
-    .cart-item-subtotal { font-weight: 600; color: var(--color-primary); }
-
-    .cart-item-meta { font-size: 12px; color: #555; margin-bottom: 4px; }
-
-    .cart-item-actions { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-
-    .qty-btn, .remove-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 2px 7px;
-      cursor: pointer;
-      font-size: 12px;
-      background: #eee;
-    }
-
-    .qty-btn:hover { background: #ddd; }
-
-    .remove-btn {
-      background: #f8d7da;
-      color: #900;
-      margin-left: auto;
-    }
-
-    .remove-btn:hover { background: #f1b0b7; }
-
-    .cart-item-qty { min-width: 18px; text-align: center; font-weight: 600; }
-
-    .cart-empty { color: #777; font-size: 13px; text-align: center; padding: 10px 0; }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin-bottom: 10px;
-      margin-top: 4px;
-    }
-
-    .cart-note { font-size: 11px; color: #777; margin-bottom: 8px; }
+    .info-note { font-size: 11px; color: #777; margin-bottom: 8px; }
 
     .payment-methods { font-size: 11px; color: #555; margin-bottom: 10px; }
     .payment-methods strong { font-size: 12px; display: block; margin-bottom: 4px; }
     .payment-methods ul { margin: 0; padding-left: 18px; }
     .payment-methods li { margin-bottom: 2px; }
 
-    .checkout-inputs {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .info-text { font-size: 13px; line-height: 1.5; color: #555; margin: 0 0 12px; }
 
-    .checkout-inputs input {
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 13px;
-      width: 100%;
-    }
-
-    .btn-cart {
+    .btn-wa-varios {
+      display: block;
+      box-sizing: border-box;
+      text-decoration: none;
       width: 100%;
       text-align: center;
       padding: 10px 14px;
@@ -544,7 +474,7 @@
       margin-top: 4px;
     }
 
-    .btn-cart:hover { background: var(--color-primary-dark); }
+    .btn-wa-varios:hover { background: var(--color-primary-dark); }
 
     .btn-mp { background: #009ee3; margin-top: 6px; }
     .btn-mp:hover { background: #007bb8; }
@@ -559,9 +489,11 @@
       justify-content: center;
       z-index: 9999;
       padding: 20px;
+      overflow-y: auto;
     }
 
     .product-detail {
+      margin: auto; /* si no entra en la pantalla, se puede deslizar */
       background: #fff;
       border-radius: 18px;
       max-width: 880px;
@@ -957,7 +889,7 @@ header.nav-open nav{
   width: 100% !important;
 }
 
-.cart-panel{
+.info-panel{
   order: 3 !important;
   position: static !important;
   width: 100% !important;
@@ -1122,7 +1054,7 @@ header.nav-open nav{
         <p class="hero-subtitle">Botas, zapatos, correajes, accesorios e indumentaria</p>
 
         <p class="hero-text">
-          Seleccioná los productos que necesitás y armá tu pedido. Luego podés enviarnos la consulta con el detalle
+          Elegí el producto que te interesa y consultanos directo por WhatsApp
           para coordinar stock, formas de pago y retiro o envío.
         </p>
 
@@ -2109,22 +2041,13 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
         </div>
 
 
-        <aside class="cart-panel">
-          <div class="cart-title">Carrito de compras (<span id="cart-count">0</span>)</div>
+        <aside class="info-panel">
+          <div class="info-title">Cómo comprar</div>
 
-          <div id="cart-items" class="cart-items">
-            <div class="cart-empty">Todavía no agregaste productos.</div>
-          </div>
-
-          <div class="cart-total">
-            <span>Total estimado:</span>
-            <span id="cart-total">$0</span>
-          </div>
-
-          <div class="cart-note">
-            Este carrito es orientativo. Para confirmar precios, stock y medio de pago,
-            completá tus datos y envianos el pedido.
-          </div>
+          <p class="info-text">
+            Abrí el producto, elegí talle y cantidad, y tocá <strong>Consultar por WhatsApp</strong>.
+            El mensaje se escribe solo. Te confirmamos stock, precio final y medio de pago.
+          </p>
 
           <div class="payment-methods">
             <strong>Medios de pago:</strong>
@@ -2135,7 +2058,7 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
             </ul>
           </div>
 
-          <div class="cart-note" style="margin-top:8px; color:#900; font-weight:600;">
+          <div class="info-note" style="margin-top:8px; color:#900; font-weight:600;">
             ⚠️ Envíos al interior del país:<br>
             Se realizan únicamente por <strong>Vía Cargo</strong> y son a cargo del comprador.
             <br>
@@ -2144,15 +2067,10 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
             El costo de envío se abona al retirar la mercadería.
           </div>
 
-          <div class="checkout-inputs">
-            <input id="checkout-nombre" type="text" placeholder="Nombre y apellido" />
-            <input id="checkout-telefono" type="text" placeholder="Teléfono" />
-            <input id="checkout-email" type="email" placeholder="Correo (opcional)" />
-          </div>
-
-          <button class="btn-cart" type="button" onclick="finalizarCompraWhatsApp()">
-            Enviar pedido por WhatsApp
-          </button>
+          <a class="btn-wa-varios" target="_blank" rel="noopener"
+             href="https://wa.me/5491137286846?text=Hola%20Segudab%2C%20quisiera%20consultar%20por%20varios%20productos%3A%20">
+            Consultar por varios productos
+          </a>
 
         </aside>
       </div>
@@ -2210,7 +2128,7 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
 
         <div class="detail-actions">
           <button class="detail-add-btn" type="button" id="detail-add-btn">
-            Agregar al carrito
+            Consultar por WhatsApp
           </button>
         </div>
       </div>
@@ -2279,8 +2197,7 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
       }
     });
 
-    const CART_KEY = 'segudab_cart';
-    let cart = [];
+    const WHATSAPP = '5491137286846';
     let currentProduct = null;
 
     const MP_LINK = 'https://mpago.la/tu_link_de_pago';
@@ -2292,89 +2209,16 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
     let currentGallery = [];
     let galleryIndex = 0;
 
-    function loadCart() {
-      const stored = localStorage.getItem(CART_KEY);
-      if (!stored) return;
-      try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) cart = parsed;
-      } catch (e) {
-        console.error('Error leyendo carrito de localStorage', e);
-      }
-    }
-
-    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
     function formatPrice(value) { return Number(value).toLocaleString('es-AR'); }
 
-    function renderCart() {
-      const cartItemsContainer = document.getElementById('cart-items');
-      const cartCount = document.getElementById('cart-count');
-      const cartTotal = document.getElementById('cart-total');
-
-      cartItemsContainer.innerHTML = '';
-
-      if (cart.length === 0) {
-        cartItemsContainer.innerHTML = '<div class="cart-empty">Todavía no agregaste productos.</div>';
-        cartCount.textContent = '0';
-        cartTotal.textContent = '$0';
-        return;
-      }
-
-      let total = 0;
-      let count = 0;
-
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        count += item.qty;
-
-        const div = document.createElement('div');
-        div.className = 'cart-item';
-        div.innerHTML = `
-          <div class="cart-item-main">
-            <span class="cart-item-name">${item.name}</span>
-            <span class="cart-item-subtotal">$${formatPrice(item.price * item.qty)}</span>
-          </div>
-          <div class="cart-item-meta">
-            Variante: ${item.size || 'A coordinar'}
-          </div>
-          <div class="cart-item-actions">
-            <button class="qty-btn" data-action="decrease" data-name="${item.name}" data-size="${item.size}">−</button>
-            <span class="cart-item-qty">${item.qty}</span>
-            <button class="qty-btn" data-action="increase" data-name="${item.name}" data-size="${item.size}">+</button>
-            <button class="remove-btn" data-action="remove" data-name="${item.name}" data-size="${item.size}">✕</button>
-          </div>
-        `;
-        cartItemsContainer.appendChild(div);
-      });
-
-      cartCount.textContent = count;
-      cartTotal.textContent = '$' + formatPrice(total);
-    }
-
-    function addToCart(name, price, size = 'A coordinar', qty = 1) {
-      const existing = cart.find(p => p.name === name && p.size === size);
-      if (existing) existing.qty += qty;
-      else cart.push({ name, price: Number(price), qty: qty, size });
-      saveCart();
-      renderCart();
-    }
-
-    function updateItemQty(name, size, delta) {
-      const item = cart.find(p => p.name === name && p.size === size);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty < 1) item.qty = 1;
-      saveCart();
-      renderCart();
-    }
-
-    function removeFromCart(name, size) {
-      const index = cart.findIndex(p => p.name === name && p.size === size);
-      if (index !== -1) {
-        cart.splice(index, 1);
-        saveCart();
-        renderCart();
-      }
+    // Abre WhatsApp con la consulta del producto ya escrita
+    function consultarPorWhatsApp(datos) {
+      const lineas = ['Hola Segudab, quisiera consultar por este producto:', '', 'Producto: ' + datos.nombre];
+      datos.opciones.forEach(([etiqueta, valor]) => lineas.push(etiqueta + ': ' + valor));
+      lineas.push('Cantidad: ' + datos.cantidad);
+      if (datos.precio > 0) lineas.push('Precio en la web: $' + formatPrice(datos.precio) + ' c/u');
+      lineas.push('', '¿Me confirman stock, precio final y formas de pago?');
+      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
     }
 
     const sizeOptionsByCategory = {
@@ -2806,6 +2650,7 @@ if (relatedWrap) {
 
       detailQty.value = 1;
       overlay.style.display = 'flex';
+      overlay.scrollTop = 0;
     }
 
     function closeProductDetail() {
@@ -2846,55 +2691,6 @@ if (relatedWrap) {
 
       openProductDetail(visibleProductCards[newIndex]);
     }
-
-    document.getElementById('cart-items').addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-
-      const action = btn.dataset.action;
-      const name = btn.dataset.name;
-      const size = btn.dataset.size;
-      if (!action || !name) return;
-
-      if (action === 'increase') updateItemQty(name, size, 1);
-      else if (action === 'decrease') updateItemQty(name, size, -1);
-      else if (action === 'remove') removeFromCart(name, size);
-    });
-
-    function finalizarCompraWhatsApp() {
-      if (cart.length === 0) {
-        alert('Primero agregá productos al carrito.');
-        return;
-      }
-
-      const nombre = document.getElementById('checkout-nombre').value.trim();
-      const telefono = document.getElementById('checkout-telefono').value.trim();
-      const email = document.getElementById('checkout-email').value.trim();
-
-      if (!nombre || !telefono) {
-        alert('Por favor completá nombre y teléfono para enviar el pedido.');
-        return;
-      }
-
-      let texto = 'Hola Segudab, quiero hacer un pedido desde la web:%0A%0A';
-      texto += 'Nombre: ' + nombre + '%0A';
-      texto += 'Teléfono: ' + telefono + '%0A';
-      if (email) texto += 'Email: ' + email + '%0A';
-      texto += '%0AProductos:%0A';
-
-      let total = 0;
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        texto += '- ' + item.qty + ' x ' + item.name + ' (Variante: ' + (item.size || 'A coordinar') + ')%0A';
-      });
-
-      texto += '%0ATotal estimado: $' + formatPrice(total) + '%0A';
-      texto += '%0A¿Me podrían confirmar stock, precio final y formas de pago?';
-
-      const numero = '5491137286846';
-      window.open('https://wa.me/' + numero + '?text=' + texto, '_blank');
-    }
-
 
     let currentCategory = 'all';
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -3072,24 +2868,21 @@ if (relatedWrap) {
 
           const color = (colorEl && colorEl.options.length) ? (colorEl.value || '') : '';
 
-          let labelParts = [];
-          if (modelOrSize) labelParts.push(modelOrSize);
-          if (talle) labelParts.push(talle);
-          if (color) labelParts.push(color);
-
-          const sizeLabel = labelParts.join(' / ');
+          const etiquetaEl = document.getElementById('detail-size-label');
+          const opciones = [];
+          if (modelOrSize) opciones.push([etiquetaEl ? etiquetaEl.textContent.trim() : 'Talle', modelOrSize]);
+          if (talle) opciones.push(['Talle', talle]);
+          if (color) opciones.push(['Color', color]);
 
           const qty = detailQtyEl ? Math.max(1, parseInt(detailQtyEl.value || '1', 10)) : 1;
 
-          addToCart(currentProduct.name, currentProduct.price, sizeLabel || 'A coordinar', qty);
-          closeProductDetail();
+          consultarPorWhatsApp({ nombre: currentProduct.name, opciones, cantidad: qty, precio: currentProduct.price });
         });
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadCart();
-      renderCart();
+      try { localStorage.removeItem('segudab_cart'); } catch (e) {} // resto del carrito viejo
       loadCategoryFromURL();
 
       const filterSearch = document.getElementById('filter-search');
