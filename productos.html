@@ -1014,7 +1014,33 @@ header.nav-open nav{
   box-shadow: 0 0 0 2px rgba(224,0,0,.12);
 }
 
-
+    /* ===== Fondo oscuro suave (igual que el inicio) ===== */
+    body { background: #1c1d20; color: #dcdcdc; }
+    .section-title { color: #ededed; }
+    .section-subtitle { color: #a3a5aa; }
+    .product-card, .filters, .info-panel, .product-detail { background: #282a2e !important; color: #dcdcdc; border: 1px solid #383b40; }
+    .product-image, .product-image.product-image-contain, .detail-image, .detail-image.detail-image-contain {
+      background-color: #cdcfd3 !important;
+      background-blend-mode: multiply; /* apaga el blanco de las fotos */
+    }
+    .product-name, .detail-name, .filters h3, .info-title, .payment-methods strong, .info-text strong { color: #ededed; }
+    .product-desc, .detail-desc, .info-text, .payment-methods, .filters-row label { color: #c4c5c8; }
+    .detail-form label { color: #dcdcdc; }
+    .info-note { color: #ff9d9d !important; }
+    .product-tag, .detail-tag { background: #3a3d43; color: #dcdcdc; }
+    .product-price, .detail-price { color: #ff6b6b; }
+    .detail-stock { color: #7fd18b; }
+    .filter-btn { background: #34373c; border-color: #4a4e55; color: #dcdcdc; }
+    .filter-btn:hover { background: #42464d; }
+    .filter-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+    .filters select, .filters input[type="text"], .detail-form select, .detail-form input {
+      background-color: #1c1d20; border: 1px solid #4a4e55; color: #ededed; color-scheme: dark;
+    }
+    .filters input::placeholder { color: #9a9ca1; }
+    .detail-close { color: #ededed; background: #3a3d43; }
+    .image-zoom-overlay img { filter: brightness(.88); }
+    .cartel-calzado { border-color: #d9ad35; background: #282a2e; color: #ededed; }
+    .cartel-calzado strong { background: #d9ad35; color: #111; }
   </style>
 </head>
 
@@ -1052,7 +1078,7 @@ header.nav-open nav{
 
         <div class="nav-item has-dropdown" id="nav-products">
         <a href="productos" class="nav-link" id="products-link" aria-expanded="false" aria-controls="products-dropdown">
-            Productos <span class="caret">▼</span>
+            Catálogo <span class="caret">▼</span>
           </a>
 
           <div class="dropdown" id="products-dropdown">
