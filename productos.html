@@ -329,6 +329,28 @@
 
     .product-body { padding: 14px 16px 16px; text-align: left; }
     .product-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    /* Cartel del catálogo para todo el calzado */
+    .cartel-calzado {
+      display: flex;
+      align-items: stretch;
+      max-width: var(--max-width);
+      margin: 0 auto 22px;
+      border: 2px solid #111;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f4c542;
+      color: #111;
+      text-align: left;
+    }
+    .cartel-calzado[hidden] { display: none; }
+    .cartel-calzado strong { display: flex; align-items: center; padding: 12px 18px; background: #111; color: #fff; font-size: 15px; text-transform: uppercase; flex-shrink: 0; }
+    .cartel-calzado span { padding: 12px 18px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+    @media (max-width: 640px) { .cartel-calzado { flex-direction: column; } .cartel-calzado strong { padding: 8px 14px; } .cartel-calzado span { padding: 10px 14px; font-size: 14px; } }
+
+    .desc-items { margin: 0; padding-left: 18px; }
+    .desc-items li { margin-bottom: 3px; }
+    .desc-items li::marker { color: var(--color-primary); }
+
     .product-desc { font-size: 13px; color: #555; margin-bottom: 8px; }
 
     .product-tag {
@@ -1085,6 +1107,11 @@ header.nav-open nav{
       <p class="section-subtitle" id="product-count-text"></p>
     </div>
 
+    <div class="cartel-calzado" id="cartel-calzado">
+      <strong>En todo el calzado</strong>
+      <span>Si querés cambiar la base por suela Vibram, son $5.000 más por par, en compras por mayor.</span>
+    </div>
+
     <div class="catalog-layout">
 
       <div class="product-grid">
@@ -1470,11 +1497,17 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego clásico</div>
-            <div class="product-desc">Calzado en cuero box (1,82 mm) y cordura con EVA. Base caucho goma expansor pegada y cosida. Resistente al agua, con forrería interna absorbente y plantilla termoformada de 4,5 mm. Con puntera de acero. 
-              <br><br>
-              Talles del 36 al 47.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+            <div class="product-desc">
+              <ul class="desc-items">
+                <li>Cuero box (1,82 mm) y cordura con EVA</li>
+                <li>Base expansor pegada y cosida</li>
+                <li>Puntera de acero</li>
+                <li>Resistente al agua</li>
+                <li>Forrería interna absorbente</li>
+                <li>Plantilla termoformada de 4,5 mm</li>
+                <li>Talles del 36 al 47</li>
+              </ul>
+            </div>
             <div class="product-footer">
               <span class="product-price">$49.500</span>
               <button class="btn-small" type="button">Ver detalle</button>
@@ -1512,11 +1545,17 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Elite premium</div>
-            <div class="product-desc">Calzado en cuero flor (1,8 mm) y cordura con EVA, con cierre lateral curvo de caña alta. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm. 
-              <br><br>
-              Talles del 36 al 47.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+            <div class="product-desc">
+              <ul class="desc-items">
+                <li>Cuero flor (1,8 mm) y cordura con EVA</li>
+                <li>Cierre lateral curvo de caña alta</li>
+                <li>Base expansor</li>
+                <li>Resistente al agua</li>
+                <li>Forrería interior absorbente</li>
+                <li>Plantilla termoformada de 4,5 mm</li>
+                <li>Talles del 36 al 47</li>
+              </ul>
+            </div>
             <div class="product-footer">
               <span class="product-price">$66.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
@@ -1535,11 +1574,17 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Heros</div>
-            <div class="product-desc">Calzado en cuero flor (1,82 mm) y cordura con EVA, con cierre recto. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm. 
-              <br><br>
-              Talles del 36 al 47.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+            <div class="product-desc">
+              <ul class="desc-items">
+                <li>Cuero flor (1,82 mm) y cordura con EVA</li>
+                <li>Cierre recto</li>
+                <li>Base expansor</li>
+                <li>Resistente al agua</li>
+                <li>Forrería interior absorbente</li>
+                <li>Plantilla termoformada de 4,5 mm</li>
+                <li>Talles del 36 al 47</li>
+              </ul>
+            </div>
             <div class="product-footer">
               <span class="product-price">$69.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
@@ -1558,11 +1603,17 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Cronos</div>
-            <div class="product-desc">Calzado en cuero flor (1,82 mm) y cordura con EVA, con cierre recto. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm. 
-              <br><br>
-              Talles del 36 al 47.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+            <div class="product-desc">
+              <ul class="desc-items">
+                <li>Cuero flor (1,82 mm) y cordura con EVA</li>
+                <li>Cierre recto</li>
+                <li>Base expansor</li>
+                <li>Resistente al agua</li>
+                <li>Forrería interior absorbente</li>
+                <li>Plantilla termoformada de 4,5 mm</li>
+                <li>Talles del 36 al 47</li>
+              </ul>
+            </div>
             <div class="product-footer">
               <span class="product-price">$63.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
@@ -1583,13 +1634,17 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
     <div class="product-tag">Borcegos</div>
     <div class="product-name">Borcego Apolo</div>
     <div class="product-desc">
-      Calzado de cuero vacuno flor (1,8–2 mm), base caucho goma expansor. Cuenta con forrería doble,
-      fuelle para mayor flexibilidad, ojalillos resistentes y puntera termoformada con talonera reforzada.
-      Incluye cordones con alma (21 hilos) de hasta 180 cm.
-      <br><br>
-      El borcego Apolo cuenta con una versión ecológica, seleccionala desde el botón debajo del precio al abrir el borcego.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+              <ul class="desc-items">
+                <li>Cuero vacuno flor (1,8–2 mm)</li>
+                <li>Base expansor</li>
+                <li>Forrería doble</li>
+                <li>Fuelle para mayor flexibilidad</li>
+                <li>Ojalillos resistentes</li>
+                <li>Puntera termoformada y talonera reforzada</li>
+                <li>Cordones con alma (21 hilos) de hasta 180 cm</li>
+                <li>También hay versión ecológica: tocá el botón debajo del precio</li>
+              </ul>
+            </div>
 
     <div class="product-footer">
       <span class="product-price">$66.900</span>
@@ -1609,9 +1664,16 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Costurado</div>
-            <div class="product-desc">Calzado con cordura antidesgarro y cuero ecológico con EVA. Puntera y talonera reforzadas, base expansor PVC pegada, ojalillos de ala ancha y cordones reforzados. Resistente al agua.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+            <div class="product-desc">
+              <ul class="desc-items">
+                <li>Cordura antidesgarro y cuero ecológico con EVA</li>
+                <li>Base expansor PVC pegada</li>
+                <li>Puntera y talonera reforzadas</li>
+                <li>Ojalillos de ala ancha</li>
+                <li>Cordones reforzados</li>
+                <li>Resistente al agua</li>
+              </ul>
+            </div>
             <div class="product-footer">
               <span class="product-price">$43.500</span>
               <button class="btn-small" type="button">Ver detalle</button>
@@ -1672,14 +1734,14 @@ Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
     <div class="product-name">Borcego Apolo — Versión ecológica ♻️</div>
 
     <div class="product-desc">
-      Basado en el modelo Apolo, mantiene la resistencia, comodidad y prestaciones para uso intensivo. Base expansor PVC
-      <br><br>
-      Esta versión incorpora materiales y/o procesos de menor impacto ambiental, priorizando durabilidad y desempeño.
-      <br><br>
-      El borcego Apolo Eco cuenta con una versión estándar. Podés seleccionarla desde el botón ubicado debajo del precio al abrir el producto.
-Sus características son las mismas que las del borcego estándar, con excepción del cuero vacuno. El resto de las especificaciones puede consultarse en la sección del borcego estándar.
-              <br><br>
-              <strong>Con suela Vibram: $5.000 más por par, en compras por mayor.</strong></div>
+              <ul class="desc-items">
+                <li>Basado en el modelo Apolo, para uso intensivo</li>
+                <li>Base expansor PVC</li>
+                <li>Materiales y procesos de menor impacto ambiental</li>
+                <li>Mismas características que el Apolo estándar, salvo el cuero vacuno</li>
+                <li>Para ver la versión estándar, tocá el botón debajo del precio</li>
+              </ul>
+            </div>
 
     <div class="product-footer">
       <span class="product-price">$53.900</span>
@@ -2094,7 +2156,7 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
         <div class="detail-tag" id="detail-tag"></div>
         <h3 class="detail-name" id="detail-name"></h3>
         <p class="detail-article" id="detail-article"></p>
-        <p class="detail-desc" id="detail-desc"></p>
+        <div class="detail-desc" id="detail-desc"></div>
         <p class="detail-stock" id="detail-stock">Stock a confirmar según talle y cantidad.</p>
 
        <div class="detail-price-row">
@@ -2362,7 +2424,9 @@ Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
 
       detailTag.textContent = tag;
       detailName.textContent = name;
-      detailDesc.textContent = desc;
+      const itemsEl = descEl ? descEl.querySelector('.desc-items') : null;
+      if (itemsEl) detailDesc.innerHTML = itemsEl.outerHTML;
+      else detailDesc.textContent = desc;
 
 
 const relatedWrap = document.getElementById('detail-related-actions');
@@ -2750,6 +2814,10 @@ if (relatedWrap) {
       });
 
       updateProductCount();
+
+      // El cartel de la base se muestra solo si hay calzado a la vista
+      const cartel = document.getElementById('cartel-calzado');
+      if (cartel) cartel.hidden = !visibleProductCards.some(c => ['borcegos', 'botines', 'zapatos', 'botas'].includes(c.dataset.category));
     }
 
     filterButtons.forEach(btn => {
