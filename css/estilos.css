@@ -5,7 +5,7 @@
 :root {
   --rojo: #e00000;
   --rojo-oscuro: #b30000;
-  --amarillo: #f4c542;
+  --amarillo: #e4c024; /* el de las rayas del logo */
   --fondo: #f5f5f5;
   --franja-gris: #eeeeee;
   --texto: #444;
@@ -96,9 +96,11 @@ nav { display: flex; align-items: center; gap: 20px; font-size: 14px; text-trans
 .step-title { margin: 10px 0 6px; color: var(--titulo); font-weight: 700; }
 .step-text { margin: 0; color: #555; font-size: 14px; }
 .pago-envio { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: var(--ancho); margin: 20px auto 0; }
-.cartel { padding: 18px 20px; }
+.cartel { padding: 18px 20px; background: var(--gris-oscuro); color: #fff; }
+.cartel strong { color: #fff; }
 .cartel ul { display: grid; gap: 5px; margin: 12px 0 0; padding-left: 18px; font-size: 14px; }
-.cartel li::marker, .tildes li::marker, .desc-items li::marker { color: var(--rojo); }
+.cartel li::marker { color: #fff; }
+.tildes li::marker, .desc-items li::marker { color: var(--rojo); }
 
 .service-section { padding: 60px 20px; background: var(--franja-gris); }
 .service-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; max-width: var(--ancho); margin: 0 auto; }
@@ -269,9 +271,6 @@ header { view-transition-name: encabezado; }
   .filter-buttons::-webkit-scrollbar { display: none; }
   .steps-grid, .testimonials { grid-template-columns: 1fr; gap: 14px; }
   .pago-envio { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
-  .cartel { background: var(--gris-oscuro); color: #fff; }
-  .cartel strong { color: #fff; }
-  .cartel li::marker { color: #fff; }
   /* Sube el mapa para que la ficha de Google no lo tape */
   .mapa iframe { height: calc(100% + 150px); margin-top: -150px; }
   .why-wrap { grid-template-columns: 1fr; gap: 12px; }
