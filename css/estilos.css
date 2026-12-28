@@ -57,6 +57,7 @@ nav { display: flex; align-items: center; gap: 20px; font-size: 14px; text-trans
 
 /* ---------- Portada ---------- */
 .hero { background: radial-gradient(circle at top left, #333 0, #000 45%, #111 100%); color: #fff; }
+.hero-title .renglon { display: block; }
 /* Foto de fondo del inicio */
 .hero-inicio { position: relative; overflow: hidden; }
 .hero-inicio::before { content: ""; position: absolute; inset: 0 0 0 40%; background: url("../img/portada.webp") center / cover no-repeat; filter: brightness(1.25); -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
