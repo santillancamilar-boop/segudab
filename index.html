@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://segudab.com/img/icono.png" />
   <link rel="icon" href="img/icono.png" type="image/png" />
   <link rel="preload" href="fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/estilos.css?v=6" />
+  <link rel="stylesheet" href="css/estilos.css?v=8" />
 </head>
 <body>
   <div class="top-bar">
@@ -125,16 +125,13 @@
   </section>
 
   <section class="section">
-    <div class="section-inner">
+    <div class="pedido">
       <h2 class="section-title">Cómo hacer tu pedido</h2>
-      <p class="section-subtitle">
-        En pocos pasos podés armar tu equipamiento completo y coordinar la entrega.
-      </p>
-    </div>
+      <p class="section-subtitle">En pocos pasos armás tu equipo y coordinás la entrega.</p>
 
-    <div class="steps-grid">
+      <div class="steps-grid">
       <div class="step-card aparece">
-        <span class="step-number">Paso 1</span>
+        <span class="step-number" aria-label="Paso 1">1</span>
         <div class="step-title">Elegí los productos</div>
         <p class="step-text">
           Ingresá al catálogo, seleccioná borcegos, cinturones, fundas, uniformes y elegí el talle
@@ -143,7 +140,7 @@
       </div>
 
       <div class="step-card aparece">
-        <span class="step-number">Paso 2</span>
+        <span class="step-number" aria-label="Paso 2">2</span>
         <div class="step-title">Consultanos por WhatsApp</div>
         <p class="step-text">
           Tocá el botón del producto y se abre WhatsApp con la consulta ya escrita. Te respondemos con la
@@ -152,7 +149,7 @@
       </div>
 
       <div class="step-card aparece">
-        <span class="step-number">Paso 3</span>
+        <span class="step-number" aria-label="Paso 3">3</span>
         <div class="step-title">Coordiná entrega o retiro</div>
         <p class="step-text">
           Podés retirar en nuestro local de Caseros o coordinar envíos a tu empresa, dependencia o domicilio,
@@ -160,17 +157,28 @@
         </p>
       </div>
     </div>
-
-    <div class="payment-box">
-      <span class="payment-title-pill">Medios de pago</span>
-      <ul class="payment-methods-list">
-        <li>Efectivo en el local</li>
-        <li>Tarjeta de crédito y débito</li>
-        <li>Mercado Pago (link de pago / QR)</li>
-         <li>Transferencia bancaria</li>
-      </ul>
     </div>
-    <p class="envios"><strong>Envíos al interior del país:</strong> solo en compras mayoristas, por Vía Cargo y a cargo del comprador. El envío se abona al retirar la mercadería.</p>
+
+    <div class="pago-envio">
+      <div class="cartel cartel-pago">
+        <h3>Medios de pago</h3>
+        <ul>
+          <li>Efectivo en el local</li>
+          <li>Tarjeta de crédito y débito</li>
+          <li>Mercado Pago (link de pago / QR)</li>
+          <li>Transferencia bancaria</li>
+        </ul>
+      </div>
+      <div class="cartel cartel-envio">
+        <h3>Envíos al interior del país</h3>
+        <ul>
+          <li><strong>Solo en compras mayoristas</strong></li>
+          <li>Se hacen por Vía Cargo</li>
+          <li>A cargo del comprador</li>
+          <li>El envío se abona al retirar la mercadería</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="section service-section">
@@ -235,6 +243,6 @@
 
   <a class="wa-flotante" href="https://wa.me/5491137286846?text=Hola%20Segudab%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg></a>
 
-  <script src="js/sitio.js?v=6" defer></script>
+  <script src="js/sitio.js?v=8" defer></script>
 </body>
 </html>

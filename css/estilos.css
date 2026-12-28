@@ -23,7 +23,7 @@
   --radio: 18px;
 }
 /* Partes negras: arriba de todo, encabezado, portada, números y pie */
-.top-bar, header, .hero, .stats-strip, footer {
+.top-bar, header, .hero, .stats-strip, footer, .pedido, .service-text, .contact-box {
   --fondo: #0b0c0e;
   --fondo-2: #0b0c0e;
   --tarjeta: #17191d;
@@ -66,7 +66,7 @@ nav { display: flex; align-items: center; gap: 26px; }
 .dropdown { position: absolute; top: 100%; left: -16px; min-width: 200px; padding: 8px; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .15s, transform .15s, visibility .15s; }
 .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { opacity: 1; visibility: visible; transform: none; }
 .dropdown a { display: block; padding: 9px 12px; border-radius: 6px; color: var(--texto); text-decoration: none; }
-.dropdown a:hover { background: var(--tarjeta-2); color: var(--titulo); }
+.dropdown a:hover, .dropdown a:focus-visible { background: #ffc52e; color: #14161a; font-weight: 600; }
 .mobile-toggle { display: none; width: 46px; height: 46px; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
 .mobile-toggle span { display: block; width: 24px; height: 2px; margin: 5px auto; border-radius: 2px; background: var(--titulo); transition: transform .25s, opacity .2s; }
 .nav-open .mobile-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -115,33 +115,38 @@ nav { display: flex; align-items: center; gap: 26px; }
 .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: var(--ancho); margin: 0 auto; }
 .step-card, .service-card, .service-text, .contact-box, .why-item, .testimonial-card, .filters { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); }
 .step-card { padding: 22px; }
-.step-number { font-size: 13.5px; font-weight: 700; color: var(--acento); }
-.step-title { margin: 8px 0 6px; font-size: 1.08rem; font-weight: 600; color: var(--titulo); }
+.step-number { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--rojo); color: #fff; font-size: 1.1rem; font-weight: 800; }
+.step-title { margin: 14px 0 6px; font-size: 1.08rem; font-weight: 600; color: var(--titulo); }
 .step-text { margin: 0; color: var(--texto); }
 
-.payment-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; max-width: var(--ancho); margin: 18px auto 0; padding: 18px 22px; border: 1px solid var(--borde); border-radius: var(--radio); }
-.payment-title-pill { font-weight: 600; color: var(--acento); }
-.payment-methods-list { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
-.payment-methods-list li { position: relative; padding-left: 15px; }
-.payment-methods-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--rojo); }
+.pedido { max-width: var(--ancho); margin: 0 auto; padding: 38px 36px 36px; border-radius: 24px; background: #121417; color: var(--texto); }
+.pedido .step-card { background: #1e2126; }
+.pago-envio { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: var(--ancho); margin: 18px auto 0; }
+.cartel { overflow: hidden; border-radius: var(--radio); background: #fff; color: #2b2f35; }
+.cartel h3 { padding: 15px 24px; font-size: 1.15rem; }
+.cartel ul { display: grid; gap: 7px; margin: 0; padding: 18px 24px 22px 42px; }
+.cartel-pago h3 { background: var(--rojo); color: #fff; }
+.cartel-pago li::marker { color: var(--rojo); }
+.cartel-envio h3 { background: #ffc52e; color: #14161a; }
+.cartel-envio li::marker { color: #d99a00; }
 
 .service-section { background: var(--fondo-2); }
 .service-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; max-width: var(--ancho); margin: 0 auto; }
 .service-cards { display: grid; gap: 14px; }
-.service-card { padding: 18px 20px; }
-.service-text { padding: 24px 26px; }
+.service-card { padding: 20px 22px; border: 0; background: #ffc52e; color: #26282c; }
+.service-card strong { font-size: 1.05rem; color: #14161a; }
+.service-text { padding: 26px 28px; background: #121417; color: var(--texto); }
 .service-text h3, .contact-box h3 { margin-bottom: 14px; font-size: 1.3rem; }
 .service-text ul { padding-left: 18px; }
 .service-text li::marker { color: var(--acento); }
 .service-text p:last-child { margin-bottom: 0; }
 
-.envios { max-width: var(--ancho); margin: 14px auto 0; padding: 0 4px; font-size: 14px; color: var(--texto-suave); }
 
 /* ---------- Por qué elegirnos ---------- */
 .why-layout { max-width: var(--ancho); margin: 0 auto; }
 .why-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .why-item { padding: 20px; color: var(--texto); }
-.why-item svg { width: 26px; height: 26px; margin-bottom: 10px; color: var(--acento); }
+.why-item svg { width: 44px; height: 44px; margin-bottom: 12px; padding: 10px; border-radius: 50%; background: var(--rojo); color: #fff; }
 .why-item strong { display: block; margin-bottom: 6px; font-size: 1.02rem; }
 .stats-strip { background: var(--fondo); }
 .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: calc(var(--ancho) + 40px); margin: 0 auto; padding: 34px 20px; }
@@ -157,7 +162,9 @@ nav { display: flex; align-items: center; gap: 26px; }
 .contact-layout > .contact-box { display: flex; flex-direction: column; }
 .contact-layout form { flex: 1; grid-template-rows: auto auto auto 1fr auto; }
 .contact-layout form label:has(textarea) { grid-template-rows: auto 1fr; }
-.contact-box { padding: 24px 26px; }
+.contact-box { padding: 24px 26px; background: #121417; color: var(--texto); }
+.contact-box input, .contact-box textarea { border-color: transparent; background: #fff; color: #14161a; }
+.contact-box form label { color: #fff; font-weight: 500; }
 .contact-item { display: grid; grid-template-columns: 6.2em 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--borde); }
 .contact-item strong { font-weight: 600; color: var(--texto-suave); }
 .contact-item a { color: var(--acento); text-decoration: none; overflow-wrap: anywhere; }
@@ -171,9 +178,9 @@ input::placeholder, textarea::placeholder { color: #6b727b; }
 .mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Catálogo ---------- */
-.cartel-calzado { display: flex; margin-bottom: 20px; overflow: hidden; border-radius: 14px; background: #16181c; }
-.cartel-calzado strong { display: flex; align-items: center; flex-shrink: 0; padding: 12px 18px; background: #ffc52e; color: #14161a; font-weight: 700; }
-.cartel-calzado span { padding: 12px 18px; color: #f1f2f4; }
+.cartel-calzado { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; padding: 14px 20px; border: 1px solid var(--borde); border-left: 6px solid var(--rojo); border-radius: 14px; background: #fff; }
+.cartel-calzado strong { flex-shrink: 0; color: var(--rojo); font-weight: 700; }
+.cartel-calzado span { color: #2b2f35; }
 .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; max-width: var(--ancho); margin: 0 auto; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
 .product-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); cursor: pointer; transition: border-color .18s, transform .18s; }
@@ -298,15 +305,14 @@ header { view-transition-name: encabezado; }
   .steps-grid, .testimonials { display: flex; gap: 12px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
   .steps-grid::-webkit-scrollbar, .testimonials::-webkit-scrollbar, .filter-buttons::-webkit-scrollbar { display: none; }
   .step-card, .testimonial-card { flex: 0 0 82%; scroll-snap-align: start; }
-  .payment-methods-list { display: grid; }
   .why-wrap { grid-template-columns: 1fr; gap: 10px; }
-  .why-item { position: relative; padding: 16px 16px 16px 58px; }
-  .why-item svg { position: absolute; top: 17px; left: 17px; margin: 0; }
+  .why-item { position: relative; min-height: 72px; padding: 14px 16px 14px 72px; }
+  .why-item svg { position: absolute; top: 14px; left: 14px; margin: 0; }
   .service-text, .contact-box { padding: 20px 18px; }
 
-  .cartel-calzado { flex-direction: column; }
-  .cartel-calzado strong { padding: 8px 14px; }
-  .cartel-calzado span { padding: 10px 14px; }
+  .cartel-calzado { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; }
+  .pedido { margin-inline: -16px; padding: 32px 16px 30px; border-radius: 0; }
+  .pago-envio { grid-template-columns: 1fr; gap: 12px; }
 
   .filters { padding: 0; border: 0; background: none; }
   .filters h3 { display: none; }
