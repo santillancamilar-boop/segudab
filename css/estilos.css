@@ -160,6 +160,9 @@ form label:has(textarea) { grid-template-rows: auto 1fr; }
 input, textarea, select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #bbb; border-radius: 8px; background: #fff; color: #111; font-size: 16px; }
 textarea { resize: vertical; }
 .mapa { overflow: hidden; aspect-ratio: 1 / 1; border-radius: 14px; background: #e5e5e5; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.mapa-celular { position: relative; display: none; height: 100%; }
+.mapa-celular img { width: 100%; height: 100%; }
+.mapa-celular .btn { position: absolute; left: 12px; bottom: 12px; }
 .mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Catálogo ---------- */
@@ -204,7 +207,7 @@ textarea { resize: vertical; }
 .sin-resultados { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed #bbb; border-radius: 14px; text-align: center; }
 
 /* Ventana de producto */
-.product-detail-overlay { position: fixed; inset: 0; z-index: 200; display: none; overflow-y: auto; padding: 24px; background: rgba(0,0,0,.75); }
+.product-detail-overlay { position: fixed; inset: 0; z-index: 200; display: none; overflow-y: auto; padding: 24px 24px 84px; background: rgba(0,0,0,.75); }
 .product-detail { position: relative; display: grid; grid-template-columns: 1fr 1.2fr; gap: 26px; width: 100%; max-width: 900px; margin: auto; padding: 22px 24px 24px; border-radius: 18px; background: #fff; animation: entrar .2s ease-out; }
 @keyframes entrar { from { opacity: 0; transform: translateY(16px); } }
 .detail-image { position: relative; min-height: 360px; background: #fff center / contain no-repeat; cursor: zoom-in; }
@@ -218,7 +221,14 @@ textarea { resize: vertical; }
 .detail-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .detail-form label { display: grid; gap: 4px; font-size: 13px; }
 .detail-actions { margin-top: 16px; }
-.btn-siguiente { display: none; }
+
+/* Barra fija de abajo con el producto anterior y el siguiente */
+.detail-mover { position: fixed; right: 0; bottom: 0; left: 0; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; padding: 0 max(0px, calc(50vw - 450px)) env(safe-area-inset-bottom); background: var(--gris-oscuro); box-shadow: 0 -4px 14px rgba(0,0,0,.3); }
+.detail-mover button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 60px; padding: 8px 16px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; }
+.detail-mover button + button { justify-content: flex-end; border-left: 1px solid rgba(255,255,255,.2); text-align: right; }
+.detail-mover button:hover { color: var(--amarillo); }
+.detail-mover [aria-hidden] { color: var(--amarillo); font-size: 26px; line-height: 1; }
+.detail-mover span[id] { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .detail-close, .detail-arrow, .gallery-arrow { display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
 .detail-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 38px; height: 38px; background: #eee; color: #111; }
 .detail-arrow { background: #555; position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; margin-top: -20px; padding-bottom: 4px; }
@@ -277,6 +287,8 @@ header { view-transition-name: encabezado; }
   .service-layout, .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .why-wrap, .stats-inner { grid-template-columns: 1fr 1fr; }
   .contact-layout { max-width: 560px; }
+  .mapa-celular { display: block; }
+  .mapa iframe { display: none; }
 
   .catalog-layout { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
   .sidebar { display: contents; }
@@ -296,8 +308,6 @@ header { view-transition-name: encabezado; }
   .filter-buttons::-webkit-scrollbar { display: none; }
   .steps-grid, .testimonials { grid-template-columns: 1fr; gap: 14px; }
   .pago-envio { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
-  /* Sube el mapa para que la ficha de Google no lo tape */
-  .mapa iframe { height: calc(100% + 150px); margin-top: -150px; }
   .why-wrap { grid-template-columns: 1fr; gap: 12px; }
 
   .cartel-calzado { flex-direction: column; }
@@ -321,15 +331,12 @@ header { view-transition-name: encabezado; }
   .btn-small { width: 100%; min-height: 40px; font-size: 13px; }
 
   .product-detail-overlay { padding: 0; }
-  .product-detail { min-height: 100%; grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 0 0 26px; border-radius: 0; }
+  .product-detail { min-height: 100%; grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 0 0 90px; border-radius: 0; }
   .detail-image { min-height: 290px; }
   .detail-info { padding: 0 18px; }
-  .detail-arrow { top: 145px; }
-  .detail-arrow-left { left: 10px; }
-  .detail-arrow-right { right: 10px; }
+  .detail-arrow { display: none; } /* en el celular se usa la barra de abajo */
   .detail-close { position: fixed; }
   .detail-actions .btn { width: 100%; }
-  .btn-siguiente { display: flex; margin-top: 12px; background: var(--gris-oscuro); color: #fff; }
 }
 
 @media (prefers-reduced-motion: reduce) {
