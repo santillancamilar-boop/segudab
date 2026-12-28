@@ -113,7 +113,7 @@ nav { display: flex; align-items: center; gap: 26px; }
 .card-category-content span { font-size: 13px; color: #cdd3d8; }
 
 .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: var(--ancho); margin: 0 auto; }
-.step-card, .service-card, .service-text, .contact-box, .why-item, .why-text-block, .testimonial-card, .filters { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); }
+.step-card, .service-card, .service-text, .contact-box, .why-item, .testimonial-card, .filters { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); }
 .step-card { padding: 22px; }
 .step-number { font-size: 13.5px; font-weight: 700; color: var(--acento); }
 .step-title { margin: 8px 0 6px; font-size: 1.08rem; font-weight: 600; color: var(--titulo); }
@@ -129,22 +129,20 @@ nav { display: flex; align-items: center; gap: 26px; }
 .service-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; max-width: var(--ancho); margin: 0 auto; }
 .service-cards { display: grid; gap: 14px; }
 .service-card { padding: 18px 20px; }
-.service-text, .why-text-block { padding: 24px 26px; }
-.service-text h3, .why-text-block h3, .contact-box h3 { margin-bottom: 14px; font-size: 1.3rem; }
-.service-text ul, .why-text-block ul:not(.payment-methods-list) { padding-left: 18px; }
-.service-text li::marker, .why-text-block li::marker { color: var(--acento); }
+.service-text { padding: 24px 26px; }
+.service-text h3, .contact-box h3 { margin-bottom: 14px; font-size: 1.3rem; }
+.service-text ul { padding-left: 18px; }
+.service-text li::marker { color: var(--acento); }
 .service-text p:last-child { margin-bottom: 0; }
 
 .envios { max-width: var(--ancho); margin: 14px auto 0; padding: 0 4px; font-size: 14px; color: var(--texto-suave); }
 
 /* ---------- Por qué elegirnos ---------- */
-.why-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; max-width: var(--ancho); margin: 0 auto; align-items: start; }
-.why-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.why-layout { max-width: var(--ancho); margin: 0 auto; }
+.why-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .why-item { padding: 20px; color: var(--texto); }
 .why-item svg { width: 26px; height: 26px; margin-bottom: 10px; color: var(--acento); }
 .why-item strong { display: block; margin-bottom: 6px; font-size: 1.02rem; }
-.why-text-block .payment-box { display: block; margin-top: 18px; }
-.why-text-block .payment-methods-list { display: grid; }
 .stats-strip { background: var(--fondo); }
 .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: calc(var(--ancho) + 40px); margin: 0 auto; padding: 34px 20px; }
 .stat-item { color: var(--texto-suave); font-size: 14px; }
@@ -154,7 +152,11 @@ nav { display: flex; align-items: center; gap: 26px; }
 .testimonial-name { margin-top: 12px; font-size: 13px; color: var(--texto-suave); }
 
 /* ---------- Contacto ---------- */
-.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: var(--ancho); margin: 0 auto; align-items: start; }
+.contact-layout { display: grid; grid-template-columns: 440px 1fr; gap: 18px; max-width: var(--ancho); margin: 0 auto; }
+.contact-izq { display: grid; gap: 18px; align-content: start; }
+.contact-layout > .contact-box { display: flex; flex-direction: column; }
+.contact-layout form { flex: 1; grid-template-rows: auto auto auto 1fr auto; }
+.contact-layout form label:has(textarea) { grid-template-rows: auto 1fr; }
 .contact-box { padding: 24px 26px; }
 .contact-item { display: grid; grid-template-columns: 6.2em 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--borde); }
 .contact-item strong { font-weight: 600; color: var(--texto-suave); }
@@ -165,10 +167,8 @@ form label { display: grid; gap: 6px; font-size: 14px; color: var(--texto-suave)
 input, textarea, select { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #aab1ba; border-radius: 12px; background: var(--campo); color: var(--titulo); font-size: 16px; }
 textarea { resize: vertical; }
 input::placeholder, textarea::placeholder { color: #6b727b; }
-.mapa { max-width: var(--ancho); margin: 18px auto 0; overflow: hidden; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); }
-.mapa iframe { display: block; width: 100%; height: 360px; border: 0; }
-.mapa-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; }
-.mapa-pie strong { display: block; }
+.mapa { overflow: hidden; aspect-ratio: 1 / 1; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta); }
+.mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Catálogo ---------- */
 .cartel-calzado { display: flex; margin-bottom: 20px; overflow: hidden; border-radius: 14px; background: #16181c; }
@@ -276,9 +276,9 @@ header { view-transition-name: encabezado; }
   .hero-image img { height: 230px; }
   .section { padding: 44px 16px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .service-layout, .why-layout, .contact-layout { grid-template-columns: 1fr; }
+  .service-layout, .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .why-wrap { grid-template-columns: 1fr 1fr; }
   .stats-inner { grid-template-columns: 1fr 1fr; }
-  .mapa iframe { height: 300px; }
 
   .catalog-layout { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
   .sidebar { display: contents; }
@@ -302,7 +302,7 @@ header { view-transition-name: encabezado; }
   .why-wrap { grid-template-columns: 1fr; gap: 10px; }
   .why-item { position: relative; padding: 16px 16px 16px 58px; }
   .why-item svg { position: absolute; top: 17px; left: 17px; margin: 0; }
-  .service-text, .why-text-block, .contact-box { padding: 20px 18px; }
+  .service-text, .contact-box { padding: 20px 18px; }
 
   .cartel-calzado { flex-direction: column; }
   .cartel-calzado strong { padding: 8px 14px; }
