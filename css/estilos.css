@@ -42,7 +42,7 @@ nav { display: flex; align-items: center; gap: 20px; font-size: 14px; text-trans
 .nav-link:hover { color: var(--amarillo); }
 .caret { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
 .nav-link.nav-cta { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--rojo); font-weight: 600; }
-.nav-link.nav-cta:hover { background: var(--rojo-oscuro); color: #fff; }
+.nav-link.nav-cta:hover { background: var(--rojo-oscuro); color: var(--amarillo); }
 .nav-item { position: relative; }
 .dropdown { position: absolute; top: 100%; left: 0; min-width: 210px; padding: 8px 0; border-top: 2px solid var(--amarillo); background: #000; box-shadow: 0 8px 18px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .15s, transform .15s, visibility .15s; }
 .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { opacity: 1; visibility: visible; transform: none; }
