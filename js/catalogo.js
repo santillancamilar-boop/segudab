@@ -56,7 +56,9 @@ function setGalleryIndex(idx) {
 function showNextGallery() { setGalleryIndex(galleryIndex + 1); }
 function showPrevGallery() { setGalleryIndex(galleryIndex - 1); }
 
+let currentCard = null;
 function openProductDetail(card) {
+  currentCard = card;
   const overlay = document.getElementById('product-detail-overlay');
   const nameEl = card.querySelector('.product-name');
   const descEl = card.querySelector('.product-desc');
@@ -447,29 +449,15 @@ function buildVisibleProductCards() {
     .filter(card => card.style.display !== 'none');
 }
 
-function showNextProduct() {
+// Pasa al producto de al lado. Si el filtro muestra un solo producto, sigue con todo el catálogo.
+function moverProducto(paso) {
   if (!visibleProductCards.length) buildVisibleProductCards();
-  if (!visibleProductCards.length) return;
-
-  if (currentProductIndex < 0) currentProductIndex = 0;
-
-  let newIndex = currentProductIndex + 1;
-  if (newIndex >= visibleProductCards.length) newIndex = 0;
-
-  openProductDetail(visibleProductCards[newIndex]);
+  const lista = visibleProductCards.length > 1 ? visibleProductCards : [...document.querySelectorAll('.product-card')];
+  const actual = Math.max(0, lista.indexOf(currentCard));
+  openProductDetail(lista[(actual + paso + lista.length) % lista.length]);
 }
-
-function showPrevProduct() {
-  if (!visibleProductCards.length) buildVisibleProductCards();
-  if (!visibleProductCards.length) return;
-
-  if (currentProductIndex < 0) currentProductIndex = 0;
-
-  let newIndex = currentProductIndex - 1;
-  if (newIndex < 0) newIndex = visibleProductCards.length - 1;
-
-  openProductDetail(visibleProductCards[newIndex]);
-}
+const showNextProduct = () => moverProducto(1);
+const showPrevProduct = () => moverProducto(-1);
 
 let currentCategory = 'all';
 const filterButtons = document.querySelectorAll('.filter-btn');
@@ -595,6 +583,8 @@ function setupProductDetailEvents() {
 
   if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrevProduct(); });
   if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNextProduct(); });
+
+  document.getElementById('detail-siguiente').addEventListener('click', () => { showNextProduct(); overlay.scrollTop = 0; });
 
   if (gPrev) gPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrevGallery(); });
   if (gNext) gNext.addEventListener('click', (e) => { e.stopPropagation(); showNextGallery(); });
