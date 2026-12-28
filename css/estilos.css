@@ -193,9 +193,9 @@ textarea { resize: vertical; }
 @media (min-width: 701px) {
   .filters { background: var(--gris-oscuro); }
   .filters h3, .filters-row label { color: #fff; }
-  .filter-btn { border-color: #777; background: #444; color: #fff; }
-  .filter-btn:hover { background: #5a5a5a; }
-  .filter-btn.active { border-color: var(--rojo); background: var(--rojo); }
+  .filter-btn { border-color: #fff; background: #fff; color: #111; }
+  .filter-btn:hover { background: #ddd; }
+  .filter-btn.active { border-color: var(--rojo); background: var(--rojo); color: #fff; }
 }
 .sin-resultados { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed #bbb; border-radius: 14px; text-align: center; }
 
