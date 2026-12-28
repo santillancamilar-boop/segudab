@@ -112,6 +112,18 @@ nav { display: flex; align-items: center; gap: 20px; font-size: 14px; text-trans
 .service-text h3 { font-size: 18px; }
 .tildes { display: grid; gap: 14px; margin: 18px 0 0; padding-left: 18px; font-size: 15px; }
 
+/* Recuadros de color: rojo y gris oscuro, con letra blanca */
+.service-card, .contact-layout > .contact-box { border-color: var(--rojo); background: var(--rojo); color: #fff; }
+.service-text, .contact-izq .contact-box { border-color: var(--gris-oscuro); background: var(--gris-oscuro); color: #fff; }
+.service-card strong, .service-text h3, .contact-box h3, .contact-box strong { color: #fff; }
+.service-text li::marker { color: #fff; }
+.contact-box .contact-item { color: #fff; }
+.contact-box .contact-item a { color: var(--amarillo); }
+.contact-box form label { color: #fff; }
+.contact-box input, .contact-box textarea { border-color: #fff; }
+.contact-box form .btn { background: var(--gris-oscuro); box-shadow: none; }
+.contact-box form .btn:hover { background: #111; }
+
 /* ---------- Por qué elegirnos ---------- */
 .why-layout { max-width: var(--ancho); margin: 0 auto; }
 .why-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -177,6 +189,13 @@ textarea { resize: vertical; }
 .filters-row { display: grid; gap: 6px; margin-top: 12px; }
 .filters-row label { color: #555; font-size: 13px; }
 #clear-filters { justify-self: start; margin-top: 6px; }
+@media (min-width: 701px) {
+  .filters { background: var(--gris-oscuro); }
+  .filters h3, .filters-row label { color: #fff; }
+  .filter-btn { border-color: #777; background: #444; color: #fff; }
+  .filter-btn:hover { background: #5a5a5a; }
+  .filter-btn.active { border-color: var(--rojo); background: var(--rojo); }
+}
 .sin-resultados { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed #bbb; border-radius: 14px; text-align: center; }
 
 /* Ventana de producto */
